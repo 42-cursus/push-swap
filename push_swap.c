@@ -6,19 +6,46 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/12/20 10:41:53 by croy              #+#    #+#             */
-/*   Updated: 2022/12/21 14:19:24 by croy             ###   ########lyon.fr   */
+/*   Updated: 2022/12/22 13:05:24 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
 /**
+ * @brief allocates a memory area and returns a new node
+ * The member variable ’content’ is initialised with value of param ’content’.
+ * The variable ’next’ is initialized to NULL
+ *
+ * @param content content to create the node with
+ * @return t_stack* new node
+ */
+t_stack	*ft_lstnew(int *index, void *content, void *value)
+{
+	t_stack	*dst;
+
+	dst = malloc(sizeof(t_stack));
+	if (dst)
+	{
+		dst->index = index;
+		dst->value = value;
+		dst->next = NULL;
+	}
+	return (dst);
+}
+
+
+/**
  * @brief swap the first 2 elements at the top of stack 'a'
  *
  * @param stack_a
  */
-void	swap_a(t_stack stack_a)
+t_stack	*swap_a(t_stack *stack_a)
 {
+	t_stack *temp;
+	temp = ft_lstnew(1, 2);
+	addback (temp, ft_lstnew(content, index));
+	stack_a
 
 }
 
