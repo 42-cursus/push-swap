@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/12/20 10:41:53 by croy              #+#    #+#             */
-/*   Updated: 2022/12/22 13:05:24 by croy             ###   ########lyon.fr   */
+/*   Updated: 2022/12/22 14:38:52 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -173,6 +173,6 @@ void	reverse_rotate_double(t_stack stack_a, t_stack stack_b)
 int main(int argc, char const *argv[])
 {
 	if (argc < 2)
-		return (ft_putendl_fd("Error", ), );
+		return (ft_putendl_fd("Error", 1), -1);
 	return (0);
 }

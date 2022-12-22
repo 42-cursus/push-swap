@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/12/22 13:13:31 by croy              #+#    #+#             */
-/*   Updated: 2022/12/22 13:26:56 by croy             ###   ########lyon.fr   */
+/*   Updated: 2022/12/22 14:38:53 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,12 +77,15 @@ int	check_prompt(char *argv[])
 	return (0);
 }
 
+
+
 int main(int argc, char *argv[])
 {
 	if (argc <= 1)
 		return (ft_putendl_fd(argv[0], 1), -1);
 		//return (ft_putendl_fd("Error", 1), -1);
 	else
+
 		//if (check_prompt(argv))
 			write(1, "lol", 3);
 	return (0);
