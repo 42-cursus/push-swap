@@ -6,18 +6,19 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/12/20 15:39:30 by croy              #+#    #+#             */
-/*   Updated: 2022/12/20 17:51:39 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/09 16:56:58 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
+// to check for INTMIN and INTMAX
 # include <limits.h>
+# include <stdlib.h>
 
 typedef struct s_stack
 {
-	int				value;
 	unsigned int	index;
 	struct s_stack	*next;
 }					t_stack;
