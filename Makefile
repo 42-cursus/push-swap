@@ -6,7 +6,7 @@
 #    By: croy <croy@noreply42.invalid>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2023/01/10 13:33:54 by croy              #+#    #+#              #
-#    Updated: 2023/01/10 15:23:16 by croy             ###   ########lyon.fr    #
+#    Updated: 2023/01/10 15:24:46 by croy             ###   ########lyon.fr    #
 #                                                                              #
 # **************************************************************************** #
 
@@ -125,4 +125,4 @@ re: fclean
 #	@./test.out | cat -e
 #	$(RM) test.out
 
-.PHONY: all bonus makefolder clean fclean re debug test
+.PHONY: all rsc makefolder clean fclean re debug test
