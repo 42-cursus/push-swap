@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/12/22 13:13:31 by croy              #+#    #+#             */
-/*   Updated: 2023/01/09 17:03:48 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/10 14:42:21 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,124 +16,6 @@
 
 // printf
 #include <stdio.h>
-
-
-/**
- * @brief writes char 'c' to file descriptor 'fd'
- *
- * @param c char to write
- * @param fd file descriptor in which to write
- */
-void	ft_putchar_fd(char c, int fd)
-{
-	write(fd, &c, 1);
-}
-
-/**
- * @brief writes string 's' to 'fd'
- *
- * @param s string to write
- * @param fd file descriptor to write to
- */
-void	ft_putstr_fd(char *s, int fd)
-{
-	size_t	i;
-
-	if (!s)
-		return ;
-	i = 0;
-	while (s[i])
-	{
-		ft_putchar_fd(s[i], fd);
-		i++;
-	}
-}
-
-/**
- * @brief gets the length of a string 's'
- *
- * @param s string to get the length of
- * @return size_t length of string
- */
-size_t	ft_strlen(const char *s)
-{
-	size_t	i;
-
-	i = 0;
-	while (s[i])
-		i++;
-	return (i);
-}
-
-/**
- * @brief writes string 's' followed by a new line to 'fd'
- *
- * @param s string to write
- * @param fd file descriptor to write to
- */
-void	ft_putendl_fd(char *s, int fd)
-{
-	if (!s)
-		return ;
-	ft_putstr_fd(s, fd);
-	write(fd, "\n", 1);
-}
-
-/**
- * @brief allocates and return a new string being s1 + s2
- *
- * @param s1 first string
- * @param s2 second string to add to s1
- * @return char* concatenated string of s1+s2 NULL if allocation fails
- */
-char	*ft_strjoin(char const *s1, char const *s2)
-{
-	size_t	index;
-	char	*dst;
-
-	if (!s1 || !s2)
-		return (NULL);
-	dst = malloc(sizeof(char) * (ft_strlen(s1) + ft_strlen(s2) + 1));
-	if (!dst)
-		return (NULL);
-	index = str_cpy(dst, (char *)s1, 0);
-	index = str_cpy(dst, (char *)s2, index);
-	dst[index] = '\0';
-	return (dst);
-}
-
-/**
- * @brief converts a char to an int
- *
- * @param str string to convert
- * @return int converted
- */
-int	ft_atoi(const char *str)
-{
-	long	result;
-	int		sign;
-	size_t	i;
-
-	i = 0;
-	result = 0;
-	sign = 1;
-	while (str[i] == 32 || (str[i] >= 9 && str[i] <= 13))
-		i++;
-	if (str[i] == '-' || str[i] == '+')
-	{
-		if (str[i] == '-')
-			sign *= -1;
-		i++;
-	}
-	while (ft_isdigit(str[i]))
-	{
-		if (result != ((result * 10 + ((str[i] - 48) * sign)) / 10))
-			return ((sign + 1) / 2 / -1);
-		result = ((result * 10) + ((str[i] - 48) * sign));
-		i++;
-	}
-	return ((int) result);
-}
 
 
 /*
@@ -182,6 +64,7 @@ int	check_args(char **split_args)
 	long	int_arg;
 
 	// check if numbers are valid
+	i = 0;
 	while (split_args[i])
 	{
 		if (!is_valid_number(split_args[i]))
@@ -216,8 +99,8 @@ int	get_args(char **argv)
 		args = ft_strjoin(args, argv[i]);
 
 	// split them numbers by nb
-	split_args = split(args, ' ');
-	if (!split_args || check_args(split_args));
+	split_args = ft_split(args, ' ');
+	if (!split_args || check_args(split_args))
 	{
 		ft_putendl_fd("Error", 2);
 		// free tab
@@ -227,6 +110,8 @@ int	get_args(char **argv)
 	}
 	return (free(args), 0);
 }
+
+// index
 
 int main(int argc, char *argv[])
 {
