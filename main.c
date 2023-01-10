@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/12/22 13:13:31 by croy              #+#    #+#             */
-/*   Updated: 2023/01/10 14:42:21 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/10 17:11:18 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,6 +32,28 @@ check if strlen (split) <= 11 -> error
 atoi long long
 */
 
+void	free_tab(char **split_args)
+{
+	int	i;
+
+	i = 0;
+	while (split_args[i])
+		free(split_args[i++]);
+	free(split_args);
+}
+
+void	free_stack(t_stack **stack)
+{
+	t_stack *tmp;
+
+	while (*stack)
+	{
+		tmp = (*stack)->next;
+		free(*stack);
+		(*stack) = tmp;
+	}
+	*stack = NULL;
+}
 
 /**
  * @brief checks if number contains digits only and only one minus or plus as a prefix
@@ -57,13 +79,18 @@ int	is_valid_number(char *str)
 	return (1);
 }
 
-int	check_args(char **split_args)
+/**
+ * @brief checks for the args to be ints and not being duplicates
+ *
+ * @param split_args string of numbers with an optional prefix (+ OR -)
+ * @return int 1 if it fails the check or 0 if everything is good
+ */
+int	check_args_error(char **split_args)
 {
 	int		i;
 	int		j;
 	long	int_arg;
 
-	// check if numbers are valid
 	i = 0;
 	while (split_args[i])
 	{
@@ -84,9 +111,14 @@ int	check_args(char **split_args)
 	return (0);
 }
 
+/**
+ * @brief separates all the args received 'args' into a table 'split_args'
+ *
+ * @param argv table of every args received from the prompt
+ * @return int 0 if no error and exits with code 1 if an error occured
+ */
 int	get_args(char **argv)
 {
-	// get all args separated by spaces with str join
 	unsigned int i;
 	char *args;
 	char **split_args;
@@ -94,34 +126,48 @@ int	get_args(char **argv)
 	i = 0;
 	args = malloc(sizeof(char));
 	if (!args)
-		exit(0);
+		exit(1);
 	while (argv[i++])
 		args = ft_strjoin(args, argv[i]);
 
-	// split them numbers by nb
 	split_args = ft_split(args, ' ');
-	if (!split_args || check_args(split_args))
+	if (!split_args || check_args_error(split_args))
 	{
 		ft_putendl_fd("Error", 2);
-		// free tab
-		free (split_args);
+		free_tab(split_args);
 		free (args);
 		exit(1);
 	}
 	return (free(args), 0);
 }
 
-// index
+int	fill_stack(t_stack stack_a, )
+{
+
+}
 
 int main(int argc, char *argv[])
 {
-	if (argc <= 1)
-		return (ft_putendl_fd(argv[0], 2), -1);
-		//return (ft_putendl_fd("Error", 1), -1);
+	int		nb_count;
+	char	**split_args;
+	t_stack *stack_a;
+	t_stack *stack_b;
+
+	stack_a = NULL;
+	stack_b = NULL;
+	if (argc < 2)
+		return (1);
+	else if (argv[1] == NULL)
+		return (ft_putendl_fd("Error", 2), 1);
+	split_args = get_args(argv);
+	nb_count = fill(&stack_a, split_args);
+	ifstack is sorted(&stack_a) == -1
+	{
+		if int <= 5
+		bubblesort(&stack_a, &stack_b)
 	else
-		if (get_args(argv))
-			write(1, "lol", 3);
-	//return (ft_putendl_fd("Error", 2), -1);
+		radixsort()
+	}
 	return (0);
 }
 
