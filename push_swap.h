@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/12/20 15:39:30 by croy              #+#    #+#             */
-/*   Updated: 2023/01/09 16:56:58 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/10 11:25:10 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,7 @@
 # define PUSH_SWAP_H
 
 // to check for INTMIN and INTMAX
-# include <limits.h>
-# include <stdlib.h>
+# include "libft/header/libft.h"
 
 typedef struct s_stack
 {
@@ -23,16 +22,12 @@ typedef struct s_stack
 	struct s_stack	*next;
 }					t_stack;
 
-void	swap_a(t_stack stack_a);
-void	swap_b(t_stack stack_b);
+void	swap_stack(t_stack stack);
 void	swap_double(t_stack stack_a, t_stack stack_b);
-void	push_a(t_stack stack_a, t_stack stack_b);
-void	push_b(t_stack stack_a, t_stack stack_b);
-void	reverse_a(t_stack stack_a);
-void	reverse_b(t_stack stack_b);
+void	push_stack(t_stack stack_a, t_stack stack_b);
+void	reverse_stack(t_stack stack);
 void	reverse_double(t_stack stack_a, t_stack stack_b);
-void	reverse_rotate_a(t_stack stack_a);
-void	reverse_rotate_b(t_stack stack_b);
+void	reverse_rotate_stack(t_stack stack);
 void	reverse_rotate_double(t_stack stack_a, t_stack stack_b);
 
 #endif
