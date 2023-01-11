@@ -6,7 +6,7 @@
 #    By: croy <croy@noreply42.invalid>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2023/01/10 13:33:54 by croy              #+#    #+#              #
-#    Updated: 2023/01/10 15:24:46 by croy             ###   ########lyon.fr    #
+#    Updated: 2023/01/11 14:33:00 by croy             ###   ########lyon.fr    #
 #                                                                              #
 # **************************************************************************** #
 
@@ -81,10 +81,9 @@ LIBFT_NAME := $(LIBFT_DIR)libft.a
 # --------- PROJECT VARIABLES ---------
 NAME := push_swap
 HEADER := push_swap.h
-SRC := main.c
+SRC := main.c swap.c
 # operations.c
 # push_swap.c
-# swap.c
 
 
 # -------------- RECIPES --------------
@@ -101,13 +100,13 @@ $(OBJ_DIR)%.o : %.c $(HEADER)
 	$(CC) $(CFLAGS) -o $@ -c $<
 
 makefolder :
-	mkdir -p $(OBJ_DIR)
+	@mkdir -p $(OBJ_DIR)
 
 clean:
 	$(RM) $(OBJ)
 	$(RM) $(OBJ_DIR)
 	@$(MAKE) $@ -C $(LIBFT_DIR)
-	@echo -e "$(FG_RED)Clean:\t\t $(FG_WHITE)object files$(RESET) have been deleted."
+	@echo -e "$(FG_RED)Clean:\t\t $(FG_WHITE)push_swap object files$(RESET) have been deleted."
 
 fclean: clean
 	$(RM) $(NAME)
@@ -116,6 +115,13 @@ fclean: clean
 
 re: fclean
 	make all
+
+debug: makefolder rsc $(LIBFT_NAME) $(OBJ)
+	${CC} ${CFLAGS} $(FSANITIZE) -o $(NAME) $(OBJ) $(LIBFT_NAME)
+
+run :
+	make re
+	./$(NAME) $(ARG)
 
 #debug : libft/libft.a
 #	$(CC) $(CFLAGS) $(FSANITIZE) $(SRC) -L ./libft -lft -o $(NAME)_debug  && ./$(NAME)_debug $(ARG) && echo "" && ./$(NAME)_debug $(ARG) | ./checker $(ARG)
