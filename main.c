@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/12/22 13:13:31 by croy              #+#    #+#             */
-/*   Updated: 2023/01/10 17:11:18 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/11 10:47:53 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -141,7 +141,7 @@ int	get_args(char **argv)
 	return (free(args), 0);
 }
 
-int	fill_stack(t_stack stack_a, )
+int	fill_stack(t_stack stack_a, split_args)
 {
 
 }
@@ -160,7 +160,7 @@ int main(int argc, char *argv[])
 	else if (argv[1] == NULL)
 		return (ft_putendl_fd("Error", 2), 1);
 	split_args = get_args(argv);
-	nb_count = fill(&stack_a, split_args);
+	nb_count = fill_stack(&stack_a, split_args);
 	ifstack is sorted(&stack_a) == -1
 	{
 		if int <= 5
