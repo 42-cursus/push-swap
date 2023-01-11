@@ -6,16 +6,16 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/10 13:58:02 by croy              #+#    #+#             */
-/*   Updated: 2023/01/11 14:30:17 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/11 15:05:06 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 #include <stdio.h>
 
-void    print_stack(t_stack *stack)
+void    print_stack(t_stack *stack, char to_print)
 {
-	ft_printf("\n ---- PRINT STACK ---- \n");
+	ft_printf("\n ---- PRINT STACK %c ---- \n", to_print);
     t_stack    *tmp_a;
 
     tmp_a = stack;
@@ -23,18 +23,6 @@ void    print_stack(t_stack *stack)
     {
         printf("%d\n", tmp_a->index);
         tmp_a = tmp_a->next;
-    }
-}
-
-void    print_stack_b(t_stack *stack_b)
-{
-    t_stack    *tmp;
-
-    tmp = stack_b;
-    while (tmp)
-    {
-        printf("%d\n", tmp->index);
-        tmp = tmp->next;
     }
 }
 
@@ -58,6 +46,9 @@ void	swap_stack(t_stack **stack, char *msg)
 	*stack = second;
 	ft_putendl_fd(msg, 1);
 }
+
+// rotate
+// push
 
 ///**
 // * @brief swap the first 2 elements at the top of stack '1' and stack '2'
