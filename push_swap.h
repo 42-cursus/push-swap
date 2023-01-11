@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/12/20 15:39:30 by croy              #+#    #+#             */
-/*   Updated: 2023/01/10 14:26:31 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/11 15:33:39 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,14 @@ typedef struct s_stack
 	unsigned int	index;
 	struct s_stack	*next;
 }					t_stack;
+
+void    print_stack(t_stack *stack, char to_print);
+
+void	stack_add_back(t_stack **stack, t_stack *new);
+
+void	swap_stack(t_stack **stack, char *msg);
+void	rotate_stack(t_stack **stack, char *msg);
+void	reverse_rotate_stack(t_stack **stack, char *msg);
 
 //void	swap_stack(t_stack **stack, char *msg);
 //void	swap_double(t_stack stack_a, t_stack stack_b);
