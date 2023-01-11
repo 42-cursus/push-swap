@@ -6,7 +6,7 @@
 #    By: croy <croy@noreply42.invalid>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2023/01/10 13:33:54 by croy              #+#    #+#              #
-#    Updated: 2023/01/11 14:33:00 by croy             ###   ########lyon.fr    #
+#    Updated: 2023/01/11 15:20:12 by croy             ###   ########lyon.fr    #
 #                                                                              #
 # **************************************************************************** #
 
@@ -81,8 +81,7 @@ LIBFT_NAME := $(LIBFT_DIR)libft.a
 # --------- PROJECT VARIABLES ---------
 NAME := push_swap
 HEADER := push_swap.h
-SRC := main.c swap.c
-# operations.c
+SRC := main.c swap.c operations.c
 # push_swap.c
 
 
@@ -117,7 +116,7 @@ re: fclean
 	make all
 
 debug: makefolder rsc $(LIBFT_NAME) $(OBJ)
-	${CC} ${CFLAGS} $(FSANITIZE) -o $(NAME) $(OBJ) $(LIBFT_NAME)
+	${CC} $(FSANITIZE) ${CFLAGS} -o $(NAME) $(OBJ) $(LIBFT_NAME)
 
 run :
 	make re
