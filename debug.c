@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/12 15:56:00 by croy              #+#    #+#             */
-/*   Updated: 2023/01/12 15:56:07 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/12 16:12:34 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ void    print_stack(t_stack *stack, char to_print)
     tmp_a = stack;
     while (tmp_a)
     {
-        printf("%d\n", tmp_a->index);
+        ft_printf("%d\n", tmp_a->index);
         tmp_a = tmp_a->next;
     }
 }
