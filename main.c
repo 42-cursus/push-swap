@@ -6,31 +6,11 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/12/22 13:13:31 by croy              #+#    #+#             */
-/*   Updated: 2023/01/11 16:03:05 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/12 16:11:08 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
-//# include <stddef.h>
 #include "push_swap.h"
-# include <unistd.h>
-
-// ft_printf
-#include <stdio.h>
-
-
-/*
-need to check for
-- int
-- within INTMIN and INTMAX
-- no duplicates
-- strjoin args + split " "
-- check for --4 or ++4
-- isdigit
-
-check if strlen (split) <= 11 -> error
-
-atoi long long
-*/
 
 /**
  * @brief copies a string into another starting from index
@@ -207,27 +187,6 @@ char **get_args(char **argv)
 	return (free(args), split_args);
 }
 
-/**
- * @brief adds a node 'new' at the end of the list 'stack'
- *
- * @param stack address of the pointer of the first link of the list 'stack'
- * @param new address of the pointer to add at the end of the list 'stack'
- */
-void	stack_add_back(t_stack **stack, t_stack *new)
-{
-	ft_printf("\n ---- STACK ADD BACK ---- \n");
-	t_stack	*tmp;
-
-	if (!*stack)
-		*stack = new;
-	else
-	{
-		tmp = *stack;
-		while (tmp->next)
-			tmp = tmp->next;
-		tmp->next = new;
-	}
-}
 
 /**
  * @brief allocates a memory area and returns a new node
@@ -304,35 +263,32 @@ int main(int argc, char *argv[])
 		return (1);
 	else if (argc == 2 && !argv[1][0])
 		return (ft_putendl_fd("Error", 2), 1);
-	//ft_printf("pre split args\n");
 	split_args = get_args(argv);
 	nb_count = fill_stack(&stack_a, split_args);
-	ft_printf("post FILL stack\n");
-	print_stack(stack_a, 'A');
+	ft_printf("nb_count = %d\n", nb_count);
+	//print_stack(stack_a, 'A');
+	//print_stack(stack_b, 'B');
 	//swap_stack(&stack_a, "sa");
 	//rotate_stack(&stack_a, "ra");
 	//reverse_rotate_stack(&stack_a, "rra");
 	print_stack(stack_a, 'A');
+	print_stack(stack_b, 'B');
 	if (!stack_sorted(stack_a))
 	{
 		ft_printf("stack not sorted\n");
-	//if int <= 5
-	//	bubblesort(&stack_a, &stack_b)
-	//else
-	//	radixsort()
+	if (nb_count <= 5)
+		//few_sort(&stack_a, &stack_b);
+		ft_printf("few args\n");
+	else
+		radix_sort(&stack_a, &stack_b, nb_count);
 	}
-	ft_printf("\n");
-	ft_printf("\thello alice\n");
-	ft_printf("\twell alice \n");
-	ft_printf("\tit seems we both got autism haven't we\n");
-	ft_printf("\tyeah well that's good to know\n");
-	return (0);
+	else
+	{
+		ft_printf("\n");
+		ft_printf("\thello alice\n");
+		ft_printf("\twell alice \n");
+		ft_printf("\tit seems we both got autism haven't we\n");
+		ft_printf("\tyeah well that's good to know\n");
+	}
+	return (free_stack(&stack_a), free(stack_b), 0);
 }
-
-/*int main(int argc, char const *argv[])
-{
-	char* str = "+64-";
-	//ft_printf("%d", is_valid_digit(str));
-	is_valid_number(str);
-	return 0;
-}*/
