@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/12 15:59:06 by croy              #+#    #+#             */
-/*   Updated: 2023/01/12 16:12:16 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/12 17:50:37 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,8 +42,32 @@ void	radix_sort(t_stack **stack_a, t_stack **stack_b, int nb_count)
 
 }
 
-void	few_sort(t_stack **stack_a, t_stack **stack_b)
+void	sort_three(t_stack **stack_a)
 {
-	(void)stack_a;
-	(void)stack_b;
+	ft_printf("\n ---- SORT 3 ---- \n");
+	if ((*stack_a)->index < (*stack_a)->next->index)
+		reverse_rotate_stack(stack_a, "rra");
+	else if ((*stack_a)->index == 2)
+		rotate_stack(stack_a, "ra");
+	if (!stack_sorted(*stack_a))
+		swap_stack(stack_a, "sa");
+}
+
+void	sort_four(t_stack **stack_a, t_stack **stack_b)
+{
+
+}
+
+
+void	few_sort(t_stack **stack_a, t_stack **stack_b, int nb_count)
+{
+	ft_printf("\n ---- FEW SORT ---- \n");
+	if (nb_count == 2)
+		swap_stack(stack_a, "sa");
+	else if (nb_count == 3)
+		sort_three(stack_a);
+	else if (nb_count == 4)
+		sort_four(stack_a, stack_b);
+	else
+		sort_five(stack_a, stack_b);
 }
