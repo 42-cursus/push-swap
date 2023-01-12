@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/12 15:59:06 by croy              #+#    #+#             */
-/*   Updated: 2023/01/12 15:59:20 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/12 16:12:16 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,4 +40,10 @@ void	radix_sort(t_stack **stack_a, t_stack **stack_b, int nb_count)
 		j++;
 	}
 
+}
+
+void	few_sort(t_stack **stack_a, t_stack **stack_b)
+{
+	(void)stack_a;
+	(void)stack_b;
 }
