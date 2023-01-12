@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/12/22 13:13:31 by croy              #+#    #+#             */
-/*   Updated: 2023/01/12 16:11:08 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/12 17:40:49 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,7 +62,7 @@ char	*str_join_sep(char const *s1, char const *s2)
 
 void	free_tab(char **split_args)
 {
-	ft_printf("\n ---- FREE TAB ---- \n");
+	//ft_printf("\n ---- FREE TAB ---- \n");
 	int	i;
 
 	i = 0;
@@ -119,7 +119,7 @@ int	is_valid_number(char *str)
  */
 int	check_args_error(char **split_args)
 {
-	ft_printf("\n ---- CHECK ARGS ERROR ---- \n");
+	//ft_printf("\n ---- CHECK ARGS ERROR ---- \n");
 	int		i;
 	int		j;
 	long	int_arg;
@@ -168,7 +168,6 @@ char **get_args(char **argv)
 		args = str_join_sep(args, argv[i]);
 		i++;
 	}
-	ft_printf("args = '%s'\n", args);
 	split_args = ft_split(args, ' ');
 	int j = 0;
 	while (split_args[j])
@@ -265,30 +264,28 @@ int main(int argc, char *argv[])
 		return (ft_putendl_fd("Error", 2), 1);
 	split_args = get_args(argv);
 	nb_count = fill_stack(&stack_a, split_args);
-	ft_printf("nb_count = %d\n", nb_count);
 	//print_stack(stack_a, 'A');
 	//print_stack(stack_b, 'B');
 	//swap_stack(&stack_a, "sa");
 	//rotate_stack(&stack_a, "ra");
 	//reverse_rotate_stack(&stack_a, "rra");
 	print_stack(stack_a, 'A');
-	print_stack(stack_b, 'B');
+	//print_stack(stack_b, 'B');
 	if (!stack_sorted(stack_a))
 	{
 		ft_printf("stack not sorted\n");
-	if (nb_count <= 5)
-		//few_sort(&stack_a, &stack_b);
-		ft_printf("few args\n");
-	else
-		radix_sort(&stack_a, &stack_b, nb_count);
+		if (nb_count <= 5)
+			few_sort(&stack_a, &stack_b, nb_count);
+		else
+			radix_sort(&stack_a, &stack_b, nb_count);
 	}
 	else
 	{
-		ft_printf("\n");
-		ft_printf("\thello alice\n");
-		ft_printf("\twell alice \n");
-		ft_printf("\tit seems we both got autism haven't we\n");
-		ft_printf("\tyeah well that's good to know\n");
+		ft_printf("sorted already\n");
 	}
+	print_stack(stack_a, 'A');
+	//print_stack(stack_b, 'B');
+	if (stack_sorted(stack_a))
+		ft_printf("DONE SIR\n");
 	return (free_stack(&stack_a), free(stack_b), 0);
 }
