@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/10 09:24:29 by croy              #+#    #+#             */
-/*   Updated: 2023/01/11 16:19:54 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/12 14:26:00 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,7 @@
  */
 t_stack	*stack_last(t_stack *stack)
 {
+	ft_printf("\n ---- STACK LAST ---- \n");
 	t_stack	*last;
 
 	if (!stack)
@@ -57,10 +58,38 @@ void	rotate_stack(t_stack **stack, char *msg)
 }
 
 /**
+ * @brief takes the 1st element of stack_give and put it at the top of stack_receive
+ *
+ * @param stack_receive stack which will get the first element of stack_give
+ * @param stack_give stack to move the first element of
+ * @param msg message to print in fd 1
+ */
+void	push_stack(t_stack **stack_receive, t_stack **stack_give, char *msg)
+{
+	ft_printf("\n ---- PUSH STACK ---- \n");
+	t_stack	*move;
+	t_stack	*tmp;
+
+	if (!*stack_give)
+		return;
+	if ((*stack_give)->next)
+		tmp = (*stack_give)->next;
+	else
+		tmp = NULL;
+	move = *stack_give;
+
+	*stack_give = tmp;
+	move->next = *stack_receive;
+	*stack_receive = move;
+
+	ft_putendl_fd(msg, 1);
+}
+
+/**
  * @brief shift down all elements of stack 'stack' by 1
  * last element becomes the 1st
  *
- * @param stack_a
+ * @param stack_give
  */
 void	reverse_rotate_stack(t_stack **stack, char *msg)
 {
@@ -86,8 +115,8 @@ void	reverse_rotate_stack(t_stack **stack, char *msg)
  * @brief shift up all elements of stack 'a' and stack 'b' by 1
  * 1st elements become the last
  *
- * @param stack_a
- * @param stack_b
+ * @param stack_give
+ * @param stack_receive
  */
 void	rotate_double(t_stack **stack_a, t_stack **stack_b)
 {
@@ -101,8 +130,8 @@ void	rotate_double(t_stack **stack_a, t_stack **stack_b)
  * @brief shift down all elements of stack 'a' and stack 'b' by 1
  * last elements become the 1sts
  *
- * @param stack_a
- * @param stack_b
+ * @param stack_give
+ * @param stack_receive
  */
 void	reverse_rotate_double(t_stack **stack_a, t_stack **stack_b)
 {
