@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/12 15:59:06 by croy              #+#    #+#             */
-/*   Updated: 2023/01/12 17:50:37 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/12 18:14:07 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,7 +55,19 @@ void	sort_three(t_stack **stack_a)
 
 void	sort_four(t_stack **stack_a, t_stack **stack_b)
 {
+	t_stack	*last;
 
+	last = stack_last(*stack_a);
+	if ((*stack_a)->next->index == 0 || (*stack_a)->next->index == 3)
+		rotate_stack(stack_a, "ra");
+	if (last->index == 0 || last->index == 3)
+		reverse_rotate_stack(stack_a, "rra");
+	if ((*stack_a)->index == 0 || (*stack_a)->index == 3)
+		push_stack(stack_b, stack_a, "pb");
+	sort_three(stack_a);
+	push_stack(stack_a, stack_b, "pa");
+	if (!stack_sorted(stack_a))
+		rotate_stack(stack_a, "ra");
 }
 
 
