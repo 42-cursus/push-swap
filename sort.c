@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/12 15:59:06 by croy              #+#    #+#             */
-/*   Updated: 2023/01/13 17:09:10 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/13 17:32:18 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,14 +86,14 @@ void	sort_four(t_stack **stack_a, t_stack **stack_b)
 	// check if the 2nd is smallest or biggest index
 	if ((*stack_a)->next->index == find_extreme_index(*stack_a, 1) || (*stack_a)->next->index == find_extreme_index(*stack_a, 0))
 	{
-		ft_printf("2nd is index %d\n", (*stack_a)->next->index);
+		ft_printf("2nd is index '%d'\n", (*stack_a)->next->index);
 		rotate_stack(stack_a, "ra");
 		print_stack(*stack_a, 'A');
 	}
 	// check if last is smallest or biggest index
 	else if (last->index == find_extreme_index(*stack_a, 1) || last->index == find_extreme_index(*stack_a, 0))
 	{
-		ft_printf("last is index %d\n", (*stack_a)->next->index);
+		ft_printf("last is index '%d'\n", (*stack_a)->next->index);
 		reverse_rotate_stack(stack_a, "rra");
 		print_stack(*stack_a, 'A');
 	}
@@ -116,6 +116,7 @@ void	sort_four(t_stack **stack_a, t_stack **stack_b)
 
 void	sort_five(t_stack **stack_a, t_stack **stack_b)
 {
+	ft_printf("\n ---- SORT 5 ---- \n");
 	t_stack	*last;
 
 	last = stack_last(*stack_a);
@@ -148,6 +149,8 @@ void	sort_five(t_stack **stack_a, t_stack **stack_b)
 	print_stack(*stack_b, 'B');
 	sort_four(stack_a, stack_b);
 	push_stack(stack_a, stack_b, "pa");
+	print_stack(*stack_a, 'A');
+	print_stack(*stack_b, 'B');
 	if (!stack_sorted(*stack_a))
 		rotate_stack(stack_a, "ratata");
 	print_stack(*stack_b, 'B');
