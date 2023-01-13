@@ -6,33 +6,11 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/12/22 13:13:31 by croy              #+#    #+#             */
-/*   Updated: 2023/01/13 17:41:51 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/13 18:39:03 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
-/**
- * @brief copies a string into another starting from index
- *
- * @param dst destination string
- * @param src source string to copy
- * @param index index of dst to start the copy from
- * @return int index after the copy (effectively the size of dst)
- */
-static int	str_cpy(char *dst, char *src, int index)
-{
-	size_t	i;
-
-	i = 0;
-	while (src[i])
-	{
-		dst[index] = ((char *)src)[i];
-		i++;
-		index++;
-	}
-	return (index);
-}
 
 /**
  * @brief allocates and return a new string being s1 + s2
@@ -41,22 +19,67 @@ static int	str_cpy(char *dst, char *src, int index)
  * @param s2 second string to add to s1
  * @return char* concatenated string of s1+s2 NULL if allocation fails
  */
-char	*str_join_sep(char const *s1, char const *s2)
+char	*str_join_sep(char *s1, char *s2)
 {
 	//ft_printf("\n ---- JOIN SEP ---- \n");
-	size_t	index;
-	char	*dst;
+    size_t	i;
+    size_t	j;
+    char	*dst;
 
-	if (!s1 || !s2)
-		return (NULL);
+    i = 0;
+    j = 0;
+    if (!s1 || !s2)
+        return (NULL);
 	dst = malloc(sizeof(char) * (ft_strlen(s1) + ft_strlen(s2) + 2));
-	if (!dst)
-		return (NULL);
-	index = str_cpy(dst, (char *)s1, 0);
-	index = str_cpy(dst, " ", index);
-	index = str_cpy(dst, (char *)s2, index);
-	dst[index] = '\0';
-	return (dst);
+    if (!dst)
+        return (NULL);
+    while (s1[i])
+    {
+        dst[i] = ((char *)s1)[i];
+        i++;
+    }
+    dst[i++] = ' ';
+    while (s2[j])
+    {
+        dst[i] = ((char *)s2)[j];
+        i++;
+        j++;
+    }
+    dst[i] = '\0';
+    return (free(s1), dst);
+}
+
+/**
+ * @brief converts a char to an int
+ *
+ * @param str string to convert
+ * @return int converted
+ */
+long int	ft_atoi_long(const char *str)
+{
+	long	result;
+	int		sign;
+	size_t	i;
+
+	i = 0;
+	result = 0;
+	sign = 1;
+	while (str[i] == 32 || (str[i] >= 9 && str[i] <= 13))
+		i++;
+	if (str[i] == '-' || str[i] == '+')
+	{
+		if (str[i] == '-')
+			sign *= -1;
+		i++;
+	}
+	while (ft_isdigit(str[i]))
+	{
+		if (result != ((result * 10 + ((str[i] - 48) * sign)) / 10))
+			return ((sign + 1) / 2 / -1);
+		result = ((result * 10) + ((str[i] - 48) * sign));
+		i++;
+	}
+	return (result);
 }
 
 
@@ -129,7 +152,7 @@ int	check_args_error(char **split_args)
 	{
 		if (!is_valid_number(split_args[i]))
 			return (1);
-		int_arg = atoi(split_args[i]);
+		int_arg = ft_atoi_long(split_args[i]);
 		if (int_arg < INT_MIN || INT_MAX < int_arg
 			|| ft_strlen(split_args[i]) > 11)
 			return (1);
@@ -168,6 +191,7 @@ char **get_args(char **argv)
 		args = str_join_sep(args, argv[i]);
 		i++;
 	}
+	//ft_printf("args = '%s'\n", args);
 	split_args = ft_split(args, ' ');
 	int j = 0;
 	while (split_args[j])
