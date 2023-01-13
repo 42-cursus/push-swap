@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/12 15:59:06 by croy              #+#    #+#             */
-/*   Updated: 2023/01/13 11:45:04 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/13 15:43:13 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,9 +42,9 @@ void	radix_sort(t_stack **stack_a, t_stack **stack_b, int nb_count)
 
 }
 
-int	find_extreme_index(t_stack *stack, int get_smallest)
+unsigned int	find_extreme_index(t_stack *stack, int get_smallest)
 {
-	ft_printf("\n ---- GET EXTREME INDEX ---- \n");
+	//ft_printf("\n ---- GET EXTREME INDEX ---- \n");
 	unsigned int index;
 
 	index = 0;
@@ -65,14 +65,16 @@ int	find_extreme_index(t_stack *stack, int get_smallest)
 void	sort_three(t_stack **stack_a)
 {
 	ft_printf("\n ---- SORT 3 ---- \n");
+	if (stack_sorted(*stack_a))
+		return;
 	if ((*stack_a)->index < (*stack_a)->next->index)
 		reverse_rotate_stack(stack_a, "rra");
-	else if ((*stack_a)->index == 2)
+	else if ((*stack_a)->index == find_extreme_index(*stack_a, 0))
 		rotate_stack(stack_a, "ra");
 	if (!stack_sorted(*stack_a))
 		swap_stack(stack_a, "sa");
-	ft_printf("loli\n");
 	print_stack(*stack_a, 'A');
+	ft_printf("out of sort 3\n");
 }
 
 void	sort_four(t_stack **stack_a, t_stack **stack_b)
@@ -81,21 +83,24 @@ void	sort_four(t_stack **stack_a, t_stack **stack_b)
 	t_stack	*last;
 
 	last = stack_last(*stack_a);
-	if ((*stack_a)->next->index == 0 || (*stack_a)->next->index == 3)
+	// check if the 2nd is smallest or biggest index
+	if ((*stack_a)->next->index == find_extreme_index(*stack_a, 1) || (*stack_a)->next->index == find_extreme_index(*stack_a, 0))
 	{
 		ft_printf("2nd is index %d\n", (*stack_a)->next->index);
 		rotate_stack(stack_a, "ra");
 		print_stack(*stack_a, 'A');
 	}
-	if (last->index == 0 || last->index == 3)
+	// check if last is smallest or biggest index
+	else if (last->index == find_extreme_index(*stack_a, 1) || last->index == find_extreme_index(*stack_a, 0))
 	{
-		ft_printf("last is index %d\n", last->index);
+		ft_printf("last is index %d\n", (*stack_a)->next->index);
 		reverse_rotate_stack(stack_a, "rra");
 		print_stack(*stack_a, 'A');
 	}
-	if ((*stack_a)->index == 0 || (*stack_a)->index == 3)
+	// if smallest or biggest is first push b
+	if ((*stack_a)->index == find_extreme_index(*stack_a, 1) || (*stack_a)->index == find_extreme_index(*stack_a, 0))
 	{
-		push_stack(stack_b, stack_a, "pb");
+		push_stack(stack_b, stack_a, "pushing to b");
 		print_stack(*stack_a, 'A');
 		print_stack(*stack_b, 'B');
 	}
@@ -104,6 +109,7 @@ void	sort_four(t_stack **stack_a, t_stack **stack_b)
 	//if (!stack_sorted(*stack_a))
 	//	swap_stack(stack_a, "sa");
 	push_stack(stack_a, stack_b, "pa");
+	// if biggest number at the top, push it to the last pos
 	if (!stack_sorted(*stack_a))
 		rotate_stack(stack_a, "ra");
 }
