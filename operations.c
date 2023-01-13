@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/10 09:24:29 by croy              #+#    #+#             */
-/*   Updated: 2023/01/13 16:41:29 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/13 17:13:05 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,8 @@ void	swap_stack(t_stack **stack, char *msg)
 	t_stack	*second;
 	t_stack	*second_next;
 
+	if (!(*stack || (*stack)->next))
+		return ;
 	first = *stack;
 	second = (*stack)->next;
 	second_next = second->next;
