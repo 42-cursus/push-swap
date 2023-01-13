@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/12/20 15:39:30 by croy              #+#    #+#             */
-/*   Updated: 2023/01/12 17:07:50 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/13 12:58:56 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,10 +21,11 @@ typedef struct s_stack
 	struct s_stack	*next;
 }					t_stack;
 
-void    print_stack(t_stack *stack, char to_print);
+void    		print_stack(t_stack *stack, char to_print);
 
-void	stack_add_back(t_stack **stack, t_stack *new);
-t_stack	*stack_last(t_stack *stack);
+void			stack_add_back(t_stack **stack, t_stack *new);
+t_stack			*stack_last(t_stack *stack);
+unsigned int	find_extreme_index(t_stack *stack, int get_smallest);
 
 int		stack_sorted(t_stack *stack);
 
