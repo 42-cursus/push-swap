@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/12/22 13:13:31 by croy              #+#    #+#             */
-/*   Updated: 2023/01/13 13:04:05 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/13 16:52:29 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -228,7 +228,7 @@ int	fill_stack(t_stack **stack_a, char **split_args)
 				index++;
 			i++;
 		}
-		stack_add_back(&(*stack_a), stack_new(index));
+		stack_add_back(stack_a, stack_new(index));
 		argc++;
 	}
 	return (free_tab(split_args), argc);
