@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/12 15:59:06 by croy              #+#    #+#             */
-/*   Updated: 2023/01/13 17:39:59 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/13 18:02:22 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,7 +100,7 @@ void	sort_four(t_stack **stack_a, t_stack **stack_b)
 	// if smallest or biggest is first push b
 	if ((*stack_a)->index == find_extreme_index(*stack_a, 1) || (*stack_a)->index == find_extreme_index(*stack_a, 0))
 	{
-		push_stack(stack_b, stack_a, "pushing to b");
+		push_stack(stack_b, stack_a, "pb");
 		//print_stack(*stack_a, 'A');
 		//print_stack(*stack_b, 'B');
 	}
@@ -144,7 +144,7 @@ void	sort_five(t_stack **stack_a, t_stack **stack_b)
 		reverse_rotate_stack(stack_a, "rra");
 	}
 	// if smallest or biggest is first push b
-	push_stack(stack_b, stack_a, "pushing to b");
+	push_stack(stack_b, stack_a, "pb");
 	//print_stack(*stack_a, 'A');
 	//print_stack(*stack_b, 'B');
 	sort_four(stack_a, stack_b);
@@ -152,7 +152,7 @@ void	sort_five(t_stack **stack_a, t_stack **stack_b)
 	//print_stack(*stack_a, 'A');
 	//print_stack(*stack_b, 'B');
 	if (!stack_sorted(*stack_a))
-		rotate_stack(stack_a, "ratata");
+		rotate_stack(stack_a, "ra");
 	//print_stack(*stack_b, 'B');
 }
 
