@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/10 09:24:29 by croy              #+#    #+#             */
-/*   Updated: 2023/01/13 17:13:05 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/13 17:38:24 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@
  */
 void	swap_stack(t_stack **stack, char *msg)
 {
-	ft_printf("\n ---- SWAP STACK ---- \n");
+	//ft_printf("\n ---- SWAP STACK ---- \n");
 	t_stack	*first;
 	t_stack	*second;
 	t_stack	*second_next;
@@ -43,7 +43,7 @@ void	swap_stack(t_stack **stack, char *msg)
  */
 void	rotate_stack(t_stack **stack, char *msg)
 {
-	ft_printf("\n ---- ROTATE STACK ---- \n");
+	//ft_printf("\n ---- ROTATE STACK ---- \n");
 	t_stack *first;
 	t_stack *second;
 
@@ -66,7 +66,7 @@ void	rotate_stack(t_stack **stack, char *msg)
  */
 void	reverse_rotate_stack(t_stack **stack, char *msg)
 {
-	ft_printf("\n ---- REVERSE ROTATE STACK ---- \n");
+	//ft_printf("\n ---- REVERSE ROTATE STACK ---- \n");
 	t_stack *second_to_last;
 	t_stack *last;
 
@@ -93,7 +93,7 @@ void	reverse_rotate_stack(t_stack **stack, char *msg)
  */
 void	rotate_double(t_stack **stack_1, t_stack **stack_2)
 {
-	ft_printf("\n ---- DOUBLE ROTATE STACK ---- \n");
+	//ft_printf("\n ---- DOUBLE ROTATE STACK ---- \n");
 	rotate_stack(&(*stack_1), "rr");
 	rotate_stack(&(*stack_2), "rr");
 	ft_putendl_fd("rr", 1);
@@ -108,7 +108,7 @@ void	rotate_double(t_stack **stack_1, t_stack **stack_2)
  */
 void	reverse_rotate_double(t_stack **stack_1, t_stack **stack_2)
 {
-	ft_printf("\n ---- DOUBLE REVERSE ROTATE STACK ---- \n");
+	//ft_printf("\n ---- DOUBLE REVERSE ROTATE STACK ---- \n");
 	reverse_rotate_stack(&(*stack_1), "rrr");
 	reverse_rotate_stack(&(*stack_2), "rrr");
 	ft_putendl_fd("rrr", 1);
@@ -123,7 +123,7 @@ void	reverse_rotate_double(t_stack **stack_1, t_stack **stack_2)
  */
 void	push_stack(t_stack **stack_receive, t_stack **stack_give, char *msg)
 {
-	ft_printf("\n ---- PUSH STACK ---- \n");
+	//ft_printf("\n ---- PUSH STACK ---- \n");
 	t_stack	*move;
 	t_stack	*tmp;
 

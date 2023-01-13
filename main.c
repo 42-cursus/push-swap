@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/12/22 13:13:31 by croy              #+#    #+#             */
-/*   Updated: 2023/01/13 17:11:47 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/13 17:41:51 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,7 +73,7 @@ void	free_tab(char **split_args)
 
 void	free_stack(t_stack **stack)
 {
-	ft_printf("\n ---- FREE STACK ---- \n");
+	//ft_printf("\n ---- FREE STACK ---- \n");
 	t_stack *tmp;
 
 	while (*stack)
@@ -178,7 +178,7 @@ char **get_args(char **argv)
 
 	if (!split_args || check_args_error(split_args))
 	{
-		ft_putendl_fd("\npo split or check args error failed", 2);
+		ft_putendl_fd("Error", 2);
 		free_tab(split_args);
 		free (args);
 		exit(1);
@@ -269,25 +269,25 @@ int main(int argc, char *argv[])
 	//swap_stack(&stack_a, "sa");
 	//rotate_stack(&stack_a, "ra");
 	//reverse_rotate_stack(&stack_a, "rra");
-	print_stack(stack_a, 'A');
+	//print_stack(stack_a, 'A');
 	//print_stack(stack_b, 'B');
 	//ft_printf("smol = %d\n", find_extreme_index(stack_a, 1));
 	//ft_printf("bigass = %d\n", find_extreme_index(stack_a, 0));
 	if (!stack_sorted(stack_a))
 	{
-		ft_printf("stack not sorted\n");
+		//ft_printf("stack not sorted\n");
 		if (nb_count <= 5)
 			few_sort(&stack_a, &stack_b, nb_count);
 		else
 			radix_sort(&stack_a, &stack_b, nb_count);
 	}
-	else
-	{
-		ft_printf("sorted already\n");
-	}
-	print_stack(stack_a, 'A');
+	//else
+	//{
+		//ft_printf("sorted already\n");
+	//}
+	//print_stack(stack_a, 'A');
 	//print_stack(stack_b, 'B');
-	if (stack_sorted(stack_a))
-		ft_printf("DONE SIR\n");
+	//if (stack_sorted(stack_a))
+		//ft_printf("DONE SIR\n");
 	return (free_stack(&stack_a), free(stack_b), 0);
 }
