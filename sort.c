@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/12 15:59:06 by croy              #+#    #+#             */
-/*   Updated: 2023/01/13 11:42:51 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/13 11:45:04 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ void	radix_sort(t_stack **stack_a, t_stack **stack_b, int nb_count)
 
 }
 
-int	get_extreme_index(t_stack *stack, int get_smallest)
+int	find_extreme_index(t_stack *stack, int get_smallest)
 {
 	ft_printf("\n ---- GET EXTREME INDEX ---- \n");
 	unsigned int index;
