@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/12/22 13:13:31 by croy              #+#    #+#             */
-/*   Updated: 2023/01/16 13:31:36 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/16 13:42:41 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,11 +50,11 @@ int	check_args_error(char **split_args)
  * @param argv table of every args received from the prompt
  * @return int 0 if no error and exits with code 1 if an error occured
  */
-char **get_args(char **argv)
+char	**get_args(char **argv)
 {
-	unsigned int i;
-	char *args;
-	char **split_args;
+	unsigned int	i;
+	char			*args;
+	char			**split_args;
 
 	i = 1;
 	args = malloc(sizeof(char));
@@ -66,12 +66,6 @@ char **get_args(char **argv)
 		i++;
 	}
 	split_args = ft_split(args, ' ');
-	int j = 0;
-	while (split_args[j])
-	{
-		j++;
-	}
-
 	if (!split_args || check_args_error(split_args))
 	{
 		ft_putendl_fd("Error", 2);
@@ -107,7 +101,7 @@ int	fill_stack(t_stack **stack_a, char **split_args)
 
 int	stack_sorted(t_stack *stack)
 {
-	t_stack *tmp;
+	t_stack	*tmp;
 
 	while (stack->next != NULL)
 	{
@@ -119,12 +113,12 @@ int	stack_sorted(t_stack *stack)
 	return (1);
 }
 
-int main(int argc, char *argv[])
+int	main(int argc, char *argv[])
 {
 	int		nb_count;
 	char	**split_args;
-	t_stack *stack_a;
-	t_stack *stack_b;
+	t_stack	*stack_a;
+	t_stack	*stack_b;
 
 	stack_a = NULL;
 	stack_b = NULL;
