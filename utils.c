@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/12 15:48:10 by croy              #+#    #+#             */
-/*   Updated: 2023/01/16 12:29:25 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/16 13:26:46 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,4 +51,22 @@ void	stack_add_back(t_stack **stack, t_stack *new)
 			tmp = tmp->next;
 		tmp->next = new;
 	}
+}
+
+unsigned int	find_extreme_index(t_stack *stack, int get_smallest)
+{
+	unsigned int	index;
+
+	index = 0;
+	if (get_smallest)
+		index = 5;
+	while (stack)
+	{
+		if (get_smallest && stack->index < index)
+				index = stack->index;
+		else if (!get_smallest && stack->index > index)
+				index = stack->index;
+		stack = stack->next;
+	}
+	return (index);
 }
