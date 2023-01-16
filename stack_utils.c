@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   utils.c                                            :+:      :+:    :+:   */
+/*   stack_utils.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/12 15:48:10 by croy              #+#    #+#             */
-/*   Updated: 2023/01/16 13:29:34 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/16 17:25:23 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,8 @@ t_stack	*stack_new(unsigned int index)
 	t_stack	*dst;
 
 	dst = malloc(sizeof(t_stack));
-	if (dst)
+	if (!dst)
+		exit (0);
 	{
 		dst->index = index;
 		dst->next = NULL;
