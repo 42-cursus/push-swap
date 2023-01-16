@@ -6,13 +6,13 @@
 #    By: croy <croy@noreply42.invalid>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2023/01/10 13:33:54 by croy              #+#    #+#              #
-#    Updated: 2023/01/16 13:39:38 by croy             ###   ########lyon.fr    #
+#    Updated: 2023/01/16 14:58:33 by croy             ###   ########lyon.fr    #
 #                                                                              #
 # **************************************************************************** #
 
 # --------- GLOBAL VARIABLES ----------
 SHELL := bash
-.SHELLFLAGS := -eu -o pipefail -c # strict bash mode
+#.SHELLFLAGS := -eu -o pipefail -c # strict bash mode
 MAKEFLAGS += --warn-undefined-variables # warn about Make variables that don’t exist
 .DELETE_ON_ERROR:
 
@@ -112,7 +112,8 @@ fclean: clean
 	@echo -e "$(FG_RED)FClean:\t\t $(FG_LIGHT_GRAY)$(UNDERLINE)$(NAME)$(RESET) has been deleted."
 
 re: fclean
-	make all
+	@$(MAKE) rsc
+	@$(MAKE) all
 
 debug: makefolder rsc $(LIBFT_NAME) $(OBJ)
 	${CC} $(FSANITIZE) ${CFLAGS} -o $(NAME) $(OBJ) $(LIBFT_NAME)
@@ -120,9 +121,6 @@ debug: makefolder rsc $(LIBFT_NAME) $(OBJ)
 run :
 	make re
 	./$(NAME) $(ARG)
-
-#debug : libft/libft.a
-#	$(CC) $(CFLAGS) $(FSANITIZE) $(SRC) -L ./libft -lft -o $(NAME)_debug  && ./$(NAME)_debug $(ARG) && echo "" && ./$(NAME)_debug $(ARG) | ./checker $(ARG)
 
 #test: all
 #	${CC} -o test.out tests.c $(NAME)
