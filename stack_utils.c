@@ -6,11 +6,32 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/12 15:48:10 by croy              #+#    #+#             */
-/*   Updated: 2023/01/16 13:26:46 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/16 13:29:34 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
+/**
+ * @brief allocates a memory area and returns a new node
+ * The member variable ’content’ is initialised with value of param ’content’.
+ * The variable ’next’ is initialized to NULL
+ *
+ * @param content content to create the node with
+ * @return t_list* new node
+ */
+t_stack	*stack_new(unsigned int index)
+{
+	t_stack	*dst;
+
+	dst = malloc(sizeof(t_stack));
+	if (dst)
+	{
+		dst->index = index;
+		dst->next = NULL;
+	}
+	return (dst);
+}
 
 /**
  * @brief returns the last node the list 'stack'
