@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/10 09:24:29 by croy              #+#    #+#             */
-/*   Updated: 2023/01/16 12:29:25 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/16 12:41:14 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,34 +79,6 @@ void	reverse_rotate_stack(t_stack **stack, char *msg)
 	if (ft_strncmp(msg, "rrr", 3) == 0)
 		return;
 	ft_putendl_fd(msg, 1);
-}
-
-/**
- * @brief shift up all elements of stack_1 and stack_2 by 1
- * 1st elements become the last
- *
- * @param stack_1 first stack to shift up
- * @param stack_2 second stack to shift up
- */
-void	rotate_double(t_stack **stack_1, t_stack **stack_2)
-{
-	rotate_stack(&(*stack_1), "rr");
-	rotate_stack(&(*stack_2), "rr");
-	ft_putendl_fd("rr", 1);
-}
-
-/**
- * @brief shift down all elements of stack_1 and stack_2 by 1
- * last elements become the 1sts
- *
- * @param stack_1 first stack to shift down
- * @param stack_2 second stack to shift down
- */
-void	reverse_rotate_double(t_stack **stack_1, t_stack **stack_2)
-{
-	reverse_rotate_stack(&(*stack_1), "rrr");
-	reverse_rotate_stack(&(*stack_2), "rrr");
-	ft_putendl_fd("rrr", 1);
 }
 
 /**
