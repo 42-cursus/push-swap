@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/12 15:59:06 by croy              #+#    #+#             */
-/*   Updated: 2023/01/16 13:26:51 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/16 13:46:03 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,21 +54,17 @@ void	sort_four(t_stack **stack_a, t_stack **stack_b)
 	t_stack	*last;
 
 	last = stack_last(*stack_a);
-	// check if the 2nd is smallest or biggest index
 	if ((*stack_a)->next->index == find_extreme_index(*stack_a, 1)
 		|| (*stack_a)->next->index == find_extreme_index(*stack_a, 0))
 		rotate_stack(stack_a, "ra");
-	// check if last is smallest or biggest index
 	else if (last->index == find_extreme_index(*stack_a, 1)
 		|| last->index == find_extreme_index(*stack_a, 0))
 		reverse_rotate_stack(stack_a, "rra");
-	// if smallest or biggest is first push b
 	if ((*stack_a)->index == find_extreme_index(*stack_a, 1)
 		|| (*stack_a)->index == find_extreme_index(*stack_a, 0))
 		push_stack(stack_b, stack_a, "pb");
 	sort_three(stack_a);
 	push_stack(stack_a, stack_b, "pa");
-	// if biggest number at the top, push it to the last pos
 	if (!stack_sorted(*stack_a))
 		rotate_stack(stack_a, "ra");
 }
@@ -84,7 +80,6 @@ void	sort_five(t_stack **stack_a, t_stack **stack_b)
 	while (!((*stack_a)->index == find_extreme_index(*stack_a, 1)
 			|| (*stack_a)->index == find_extreme_index(*stack_a, 0)))
 		reverse_rotate_stack(stack_a, "rra");
-	// if smallest or biggest is first push b
 	push_stack(stack_b, stack_a, "pb");
 	sort_four(stack_a, stack_b);
 	push_stack(stack_a, stack_b, "pa");
