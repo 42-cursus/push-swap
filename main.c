@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/12/22 13:13:31 by croy              #+#    #+#             */
-/*   Updated: 2023/01/13 18:39:03 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/16 12:01:11 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -283,7 +283,7 @@ int main(int argc, char *argv[])
 	stack_a = NULL;
 	stack_b = NULL;
 	if (argc < 2)
-		return (1);
+		exit (0);
 	else if (argc == 2 && !argv[1][0])
 		return (ft_putendl_fd("Error", 2), 1);
 	split_args = get_args(argv);
