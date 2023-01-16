@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/12 15:48:10 by croy              #+#    #+#             */
-/*   Updated: 2023/01/12 19:01:21 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/16 12:29:25 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,6 @@
  */
 t_stack	*stack_last(t_stack *stack)
 {
-	//ft_printf("\n ---- STACK LAST ---- \n");
 	t_stack	*last;
 
 	if (!stack)
@@ -41,7 +40,6 @@ t_stack	*stack_last(t_stack *stack)
  */
 void	stack_add_back(t_stack **stack, t_stack *new)
 {
-	//ft_printf("\n ---- STACK ADD BACK ---- \n");
 	t_stack	*tmp;
 
 	if (!*stack)

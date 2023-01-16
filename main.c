@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/12/22 13:13:31 by croy              #+#    #+#             */
-/*   Updated: 2023/01/16 12:01:11 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/16 12:29:28 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,6 @@
  */
 char	*str_join_sep(char *s1, char *s2)
 {
-	//ft_printf("\n ---- JOIN SEP ---- \n");
     size_t	i;
     size_t	j;
     char	*dst;
@@ -85,7 +84,6 @@ long int	ft_atoi_long(const char *str)
 
 void	free_tab(char **split_args)
 {
-	//ft_printf("\n ---- FREE TAB ---- \n");
 	int	i;
 
 	i = 0;
@@ -96,7 +94,6 @@ void	free_tab(char **split_args)
 
 void	free_stack(t_stack **stack)
 {
-	//ft_printf("\n ---- FREE STACK ---- \n");
 	t_stack *tmp;
 
 	while (*stack)
@@ -116,7 +113,6 @@ void	free_stack(t_stack **stack)
  */
 int	is_valid_number(char *str)
 {
-	//ft_printf("\n ---- IS VALID NUMBER ---- \n");
 	unsigned int i;
 
 	i = 0;
@@ -128,9 +124,7 @@ int	is_valid_number(char *str)
 			i++;
 		else
 			return(0);
-			//return(ft_printf("𐄂 '%s' is invalid\n", str), 0);
 	}
-	//ft_printf("✓ '%s' is a valid number\n", str);
 	return (1);
 }
 
@@ -142,7 +136,6 @@ int	is_valid_number(char *str)
  */
 int	check_args_error(char **split_args)
 {
-	//ft_printf("\n ---- CHECK ARGS ERROR ---- \n");
 	int		i;
 	int		j;
 	long	int_arg;
@@ -175,7 +168,6 @@ int	check_args_error(char **split_args)
  */
 char **get_args(char **argv)
 {
-	//ft_printf("\n ---- GET ARGS ---- \n");
 	unsigned int i;
 	char *args;
 	char **split_args;
@@ -184,19 +176,15 @@ char **get_args(char **argv)
 	args = malloc(sizeof(char));
 	if (!args)
 		exit(1);
-	//ft_printf("arg malloced success\n");
 	while (argv[i])
 	{
-		//ft_printf("argv[%d] = '%s'\n", i, argv[i]);
 		args = str_join_sep(args, argv[i]);
 		i++;
 	}
-	//ft_printf("args = '%s'\n", args);
 	split_args = ft_split(args, ' ');
 	int j = 0;
 	while (split_args[j])
 	{
-		//ft_printf("split_args[%d] = '%s'\n", j, split_args[j]);
 		j++;
 	}
 
@@ -235,7 +223,6 @@ t_stack	*stack_new(unsigned int index)
 
 int	fill_stack(t_stack **stack_a, char **split_args)
 {
-	//ft_printf("\n ---- FILL STACK ---- \n");
 	int	i;
 	int	argc;
 	int	index;
@@ -245,7 +232,6 @@ int	fill_stack(t_stack **stack_a, char **split_args)
 	{
 		i = 0;
 		index = 0;
-		//ft_printf("filling with split_args[%d] = '%s'\n", argc, split_args[argc]);
 		while (split_args[i])
 		{
 			if (ft_atoi(split_args[argc]) > ft_atoi(split_args[i]))
@@ -260,7 +246,6 @@ int	fill_stack(t_stack **stack_a, char **split_args)
 
 int	stack_sorted(t_stack *stack)
 {
-	//ft_printf("\n ---- STACK SORTED ---- \n");
 	t_stack *tmp;
 
 	while (stack->next != NULL)
@@ -288,30 +273,12 @@ int main(int argc, char *argv[])
 		return (ft_putendl_fd("Error", 2), 1);
 	split_args = get_args(argv);
 	nb_count = fill_stack(&stack_a, split_args);
-	//print_stack(stack_a, 'A');
-	//print_stack(stack_b, 'B');
-	//swap_stack(&stack_a, "sa");
-	//rotate_stack(&stack_a, "ra");
-	//reverse_rotate_stack(&stack_a, "rra");
-	//print_stack(stack_a, 'A');
-	//print_stack(stack_b, 'B');
-	//ft_printf("smol = %d\n", find_extreme_index(stack_a, 1));
-	//ft_printf("bigass = %d\n", find_extreme_index(stack_a, 0));
 	if (!stack_sorted(stack_a))
 	{
-		//ft_printf("stack not sorted\n");
 		if (nb_count <= 5)
 			few_sort(&stack_a, &stack_b, nb_count);
 		else
 			radix_sort(&stack_a, &stack_b, nb_count);
 	}
-	//else
-	//{
-		//ft_printf("sorted already\n");
-	//}
-	//print_stack(stack_a, 'A');
-	//print_stack(stack_b, 'B');
-	//if (stack_sorted(stack_a))
-		//ft_printf("DONE SIR\n");
 	return (free_stack(&stack_a), free(stack_b), 0);
 }
