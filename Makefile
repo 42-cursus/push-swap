@@ -6,7 +6,7 @@
 #    By: croy <croy@noreply42.invalid>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2023/01/10 13:33:54 by croy              #+#    #+#              #
-#    Updated: 2023/01/16 14:58:33 by croy             ###   ########lyon.fr    #
+#    Updated: 2023/01/16 15:39:20 by croy             ###   ########lyon.fr    #
 #                                                                              #
 # **************************************************************************** #
 
@@ -81,7 +81,7 @@ LIBFT_NAME := $(LIBFT_DIR)libft.a
 # --------- PROJECT VARIABLES ---------
 NAME := push_swap
 HEADER := push_swap.h
-SRC := main.c utils.c stack_utils.c operations.c sort.c debug.c
+SRC := main.c utils.c stack_utils.c operations.c sort.c
 
 
 # -------------- RECIPES --------------
