@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/12/22 13:13:31 by croy              #+#    #+#             */
-/*   Updated: 2023/01/16 13:42:41 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/16 17:22:58 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,6 +63,8 @@ char	**get_args(char **argv)
 	while (argv[i])
 	{
 		args = str_join_sep(args, argv[i]);
+		if (!args)
+			exit (0);
 		i++;
 	}
 	split_args = ft_split(args, ' ');
