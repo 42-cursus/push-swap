@@ -1,16 +1,42 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   get_next_line_utils.c                              :+:      :+:    :+:   */
+/*   get_next_line_utils_bonus.c                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/12/12 13:32:09 by croy              #+#    #+#             */
-/*   Updated: 2023/01/18 01:02:42 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/10 10:13:11 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../header/libft.h"
+
+size_t	ft_strlen(const char *s)
+{
+	size_t	i;
+
+	i = 0;
+	while (s[i])
+		i++;
+	return (i);
+}
+
+char	*ft_strrchr(const char *s, int c)
+{
+	int	str_len;
+
+	str_len = ft_strlen(s);
+	while (str_len >= 0)
+	{
+		if (s[str_len] == (char)c)
+			return (&((char *)s)[str_len]);
+		str_len--;
+	}
+	if (!(char)c)
+		return (&((char *)s)[str_len]);
+	return (NULL);
+}
 
 char	*gnl_str_join(char *stash, char *buffer)
 {
