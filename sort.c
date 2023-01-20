@@ -6,35 +6,67 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/12 15:59:06 by croy              #+#    #+#             */
-/*   Updated: 2023/01/16 13:46:03 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/20 14:50:17 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	radix_sort(t_stack **stack_a, t_stack **stack_b, int nb_count)
-{
-	int	i;
-	int	j;
-	int	index;
+//void	radix_sort(t_stack **stack_a, t_stack **stack_b, int nb_count)
+//{
+//	int	i;
+//	int	j;
+//	int	index;
 
-	j = 0;
-	while (!stack_sorted(*stack_a))
-	{
-		i = 0;
-		while (i < nb_count)
-		{
-			index = (*stack_a)->index;
-			if (index >> j & 1)
-				rotate_stack(stack_a, "ra");
-			else
+//	j = 0;
+//	while (!stack_sorted(*stack_a))
+//	{
+//		i = 0;
+//		while (i < nb_count)
+//		{
+//			index = (*stack_a)->index;
+//			if (index >> j & 1)
+//			1000 >> 1 & 1
+//			001 & 001 ==
+//				rotate_stack(stack_a, "ra");
+//			else
+//				push_stack(stack_b, stack_a, "pb");
+//			i++;
+//		}
+//		while (*stack_b)
+//			push_stack(stack_a, stack_b, "pa");
+//		j++;
+//	}
+//}
+
+void radix_sort(t_stack **stack_a, t_stack **stack_b, int nb_count) {
+    int i, j, index;
+    j = 0;
+
+    while (!stack_sorted(*stack_a)) {
+        i = 0;
+        while (i < nb_count) {
+            index = (*stack_a)->index;
+            if ((index >> (j*2) & 3) == 0)
 				push_stack(stack_b, stack_a, "pb");
-			i++;
-		}
-		while (*stack_b)
-			push_stack(stack_a, stack_b, "pa");
-		j++;
-	}
+            else if ((index >> (j*2) & 3) == 1)
+			//{
+				//push_stack(stack_b, stack_a, "pb");
+				rotate_stack(stack_b, "rb");
+			//}
+            else if ((index >> (j*2) & 3) == 2)
+                push_stack(stack_a, stack_b, "pa");
+            else if ((index >> (j*2) & 3) == 3)
+			//{
+				//push_stack(stack_a, stack_b, "pa");
+				rotate_stack(stack_a, "ra");
+			//}
+            i++;
+        }
+        while (*stack_b)
+            push_stack(stack_a, stack_b, "pa");
+        j++;
+    }
 }
 
 void	sort_three(t_stack **stack_a)
