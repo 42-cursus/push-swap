@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/12 15:59:06 by croy              #+#    #+#             */
-/*   Updated: 2023/01/16 13:46:03 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/02/28 17:46:33 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,9 +71,9 @@ void	sort_four(t_stack **stack_a, t_stack **stack_b)
 
 void	sort_five(t_stack **stack_a, t_stack **stack_b)
 {
-	t_stack	*last;
+	// t_stack	*last;
 
-	last = stack_last(*stack_a);
+	// last = stack_last(*stack_a);
 	if ((*stack_a)->next->index == find_extreme_index(*stack_a, 1)
 		|| (*stack_a)->next->index == find_extreme_index(*stack_a, 0))
 		rotate_stack(stack_a, "ra");
