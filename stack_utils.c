@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/12 15:48:10 by croy              #+#    #+#             */
-/*   Updated: 2023/01/16 17:25:23 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/02/28 17:55:39 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,9 +85,9 @@ unsigned int	find_extreme_index(t_stack *stack, int get_smallest)
 	while (stack)
 	{
 		if (get_smallest && stack->index < index)
-				index = stack->index;
+			index = stack->index;
 		else if (!get_smallest && stack->index > index)
-				index = stack->index;
+			index = stack->index;
 		stack = stack->next;
 	}
 	return (index);
