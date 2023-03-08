@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/12/22 13:13:31 by croy              #+#    #+#             */
-/*   Updated: 2023/01/16 17:22:58 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/03/08 13:00:10 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,9 +57,7 @@ char	**get_args(char **argv)
 	char			**split_args;
 
 	i = 1;
-	args = malloc(sizeof(char));
-	if (!args)
-		exit(1);
+	args = NULL;
 	while (argv[i])
 	{
 		args = str_join_sep(args, argv[i]);
