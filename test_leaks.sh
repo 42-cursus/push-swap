@@ -88,7 +88,7 @@ ITALICRED="\e[3;${GREY}"
 ENDCOLOR="\e[0m"
 
 file_name="push_swap"
-checker_name="checker_Mac"
+checker_name="checker_linux"
 
 check_os_and_execute() {
     if [ -f /etc/os-release ]; then
