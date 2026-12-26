@@ -13,12 +13,7 @@
 ```sh
 git clone https://github.com/42-cursus/push-swap.git
 cd push-swap
-```
-
-The libft commit pinned by the submodule is no longer available in [libft](https://github.com/42-cursus/libft), so clone its current version instead:
-
-```sh
-git clone https://github.com/42-cursus/libft.git libft
+git submodule update --init libft
 make
 ```
 
